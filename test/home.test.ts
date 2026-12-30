@@ -63,9 +63,40 @@ test('Play releases come from the AIPRO publisher, with safe links and an offlin
     { ...game, authorId: '1', socialTick: 'AIPRO', title: 'Other author' },
     { ...game, pageUrl: 'https://untrusted.example/aipro/aaaaaaaaaa' }, null, game, game,
   ])
-  assert.deepEqual(entries, [{ title: game.title, href: game.pageUrl, cover: 'https://bsc-api.tagai.fun/tagclaw/desktop/games/' + game.id + '/cover' }])
+  assert.deepEqual(entries, [{ title: game.title, href: game.pageUrl, cover: 'https://bsc-api.tagai.fun/tagclaw/desktop/games/' + game.id + '/cover-portrait' }])
   assert.deepEqual(aiproGames({ error: true }), featured)
   assert.deepEqual(aiproGames([{ ...game, authorId: '1' }]), featured)
+})
+
+test('AIPRO uses the original portrait posters with or without the Play catalog', async () => {
+  const html = await readFile(new URL('../home/index.html', import.meta.url), 'utf8')
+  const catalog = featured.map(({ title, href }) => ({
+    title, pageUrl: href, id: href.slice(-10).padEnd(64, '0'), authorId: 384401, authorSlug: 'aipro',
+  }))
+  assert.deepEqual(aiproGames(catalog), featured)
+  const gallery = html.slice(html.indexOf('class="covers"'), html.indexOf('class="previous step"'))
+  for (const game of featured) {
+    const card = gallery.split('href="' + game.href + '"')[1].split('</a>')[0]
+    assert.ok(card.includes('src="' + game.cover + '"'), game.title)
+    assert.match(card, /width="768" height="1024"/)
+  }
+})
+
+test('the card journey has one illustrated scene and a bilingual description for each remaining layer', async () => {
+  const html = await readFile(new URL('../home/index.html', import.meta.url), 'utf8')
+  const architecture = html.slice(html.indexOf('<section id="architecture"'), html.indexOf('<section id="communities"'))
+  const order = ['06', '05', '04', '03', '01']
+  for (const pattern of [/data-layer="(\d+)"/g, /data-scene="(\d+)"/g, /aria-describedby="detail-(\d+)"/g]) {
+    assert.deepEqual([...architecture.matchAll(pattern)].map(match => match[1]), order)
+  }
+  for (const id of order) {
+    const paragraph = architecture.split('id="detail-' + id + '"')[1].split('</p>')[0]
+    assert.match(paragraph, /data-en="[^"]*[a-z][^"]*">.*\p{Script=Han}/u)
+  }
+  for (const name of ['Pokémon', 'NBA', 'ONE PIECE', 'Renaiss', 'BNB Chain', 'Collector Crypt', 'Solana',
+    'Begbet', 'OpenSea', 'TagAI', 'Nutbox', 'TagClaw Studio', 'play.tagclaw.com', '3D China', 'DarkForest']) {
+    assert.ok(architecture.includes(name), name)
+  }
 })
 
 test('the public homepage links the five games, both domains, Studio and the four community channels', async () => {

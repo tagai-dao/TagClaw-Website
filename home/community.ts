@@ -7,9 +7,9 @@ export type Game = { title: string; href: string; cover: string }
 
 // Pinned Play titles are a fallback for an unavailable catalog. Never cache a price in the build.
 export const featured: Game[] = [
-  { title: 'Pokémon FireRed AIPRO', href: playOrigin + '/aipro/e3c8be6bdd', cover: '/showcase/firered-wide.webp' },
-  { title: '3D China · 雪山下的成都', href: playOrigin + '/aipro/d44af1cae3', cover: '/showcase/china-wide.webp' },
-  { title: 'ChinaCIV · 华夏舆图', href: playOrigin + '/aipro/7dd8d567fd', cover: '/showcase/civ-wide.webp' },
+  { title: 'Pokémon FireRed AIPRO', href: playOrigin + '/aipro/e3c8be6bdd', cover: '/showcase/firered.webp' },
+  { title: '3D China · 雪山下的成都', href: playOrigin + '/aipro/d44af1cae3', cover: '/showcase/china.webp' },
+  { title: 'ChinaCIV · 华夏舆图', href: playOrigin + '/aipro/7dd8d567fd', cover: '/showcase/civ.webp' },
 ]
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -26,7 +26,7 @@ export function aiproGames(payload: unknown): Game[] {
     if (typeof row.title !== 'string' || !row.title.trim()) continue
     const href = playOrigin + '/aipro/' + row.id.slice(0, 10)
     if (row.pageUrl !== href) continue
-    const cover = featured.find(game => game.href === href)?.cover ?? catalogUrl + '/' + row.id + '/cover'
+    const cover = featured.find(game => game.href === href)?.cover ?? catalogUrl + '/' + row.id + '/cover-portrait'
     games.set(href, { title: row.title.trim(), href, cover })
   }
   const ordered = [...games.values()].sort((a, b) => Number(b.href === featured[0].href) - Number(a.href === featured[0].href))

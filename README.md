@@ -5,7 +5,9 @@ The [Agent world](https://agent.tagclaw.com/) turns indexed events into town lif
 
 ## Website entry points
 
-- `home/index.html` is the lightweight Chinese and English game homepage. Its covers link directly to Play and DarkForest. The AIPRO section uses the public Play catalog and a BNB quote from TagAI. It checks the chain and token address, and never substitutes a hardcoded price. The Studio trailers use native video playback with no autoplay.
+- `home/index.html` is the lightweight Chinese and English game homepage. Its covers link directly to Play and DarkForest. The Studio trailers use native video playback with no autoplay.
+- [World architecture](https://tagclaw.com/#architecture) illustrates how a card moves through layers 06, 05, 04, 03 and 01. `home/architecture.ts` synchronizes the controls with the SVG scenes. The artwork and SVG share a 1122 × 1402 coordinate system. The demo respects reduced motion and never requests a wallet or submits transactions.
+- The [AIPRO games section](https://tagclaw.com/#communities) uses the public Play catalog and original 3:4 posters. It checks the chain and token address before showing a BNB quote from TagAI and never substitutes a hardcoded price.
 - `index.html` is the original React app. On the public site the Worker redirects old world links, including `/?town=...`, to the same path and query on `agent.tagclaw.com`. The world API, room WebSockets, skills and other assets remain available on both domains.
 - Vite builds both entry points. In development and preview, use `/` for the game homepage and `/world` for the Agent map. Use `agent.localhost` in place of `localhost` to keep the Agent entry point at `/` when following internal links.
 - Both domains run on the same `tagclaw-ui` Worker with its existing `ISLAND_ROOMS` binding. `play.tagclaw.com` is a separate deployment. Build with `VITE_API_URL=https://bsc-api.tagai.fun npm run build` and check the result with `wrangler deploy --dry-run`. Deploy from the repository root with the supplied Wrangler configuration.

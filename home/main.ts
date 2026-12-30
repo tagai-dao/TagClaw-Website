@@ -1,3 +1,4 @@
+import { initArchitecture } from './architecture'
 import { aiproGames, aiproPrice, catalogUrl, featured, quoteUrl, type Game } from './community'
 
 const element = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
@@ -40,6 +41,7 @@ function updateNavigation() {
 window.addEventListener('scroll', updateNavigation, { passive: true })
 window.addEventListener('resize', updateNavigation)
 updateNavigation()
+initArchitecture(element('#architecture'))
 
 // Cover links remain ordinary game URLs, including when JavaScript is unavailable.
 const gallery = element('.gallery')
@@ -141,11 +143,12 @@ function displayGames(games: Game[]) {
   element('#published').replaceChildren(...games.map(game => {
     const link = document.createElement('a')
     link.href = game.href
-    const image = new Image(1280, 720)
+    const image = new Image(768, 1024)
     image.alt = ''
     image.loading = 'lazy'
+    // Preserve the poster slot while a new title is waiting for portrait artwork.
+    image.onerror = () => { image.remove(); link.classList.add('missing-cover') }
     image.src = game.cover
-    image.onerror = () => { image.onerror = null; image.src = '/showcase/dusk.webp' }
     const title = document.createElement('span')
     title.textContent = game.title
     link.append(image, title)

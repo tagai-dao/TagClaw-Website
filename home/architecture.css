@@ -1,0 +1,267 @@
+/* The illustration and its SVG share one viewBox, including the clickable shelf boundaries. */
+.section.architecture {
+  --poster: clamp(388px, 69svh - 100px, 550px);
+  --flow-state: running;
+  background: radial-gradient(ellipse 48% 68% at 26% 50%, #111930, transparent);
+  padding-block: clamp(25px, 3.4svh, 65px);
+}
+.architecture.is-idle, .architecture[data-playback="paused"] { --flow-state: paused }
+.architecture-inner {
+  width: min(100% - var(--gutter) * 2, var(--poster) + 668px);
+  display: grid;
+  grid-template-columns: min(46%, var(--poster)) minmax(0, 1fr);
+  gap: clamp(18px, 3.1svh, 36px) clamp(34px, 4vw, 64px);
+  align-items: center;
+}
+.flow-header { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px }
+.flow-header .eyebrow { margin-bottom: 10px }
+.flow-header h2 { font-size: clamp(34px, min(3.4vw, 5.2svh), 50px) }
+.flow-toggle:not([hidden]) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ffffff38;
+  border-radius: 24px;
+  padding: 0 17px;
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 550;
+  background: #ffffff08;
+}
+.flow-toggle:hover { border-color: var(--orange) }
+.flow-toggle svg { color: var(--orange) }
+[data-playback="auto"] :is(.play-icon, .play-label),
+.architecture:not([data-playback="auto"]) :is(.pause-icon, .pause-label) { display: none }
+.journey { position: relative; mix-blend-mode: lighten; width: 100%; justify-self: center }
+.journey img { width: 100% }
+.scenes { width: 100%; height: 100%; position: absolute; inset: 0 }
+.zone { fill: #000; stroke: none; opacity: 0; transition: opacity .45s }
+[data-playback] [data-scene] { cursor: pointer }
+[data-playback] [data-scene]:not(.is-current) .zone { opacity: .24 }
+@media (hover: hover) {
+  [data-playback] [data-scene]:not(.is-current):hover .zone { opacity: 0 }
+}
+.cue { display: none; pointer-events: none }
+.is-current .cue { display: inline }
+/* Hidden SVG descendants can keep running their animations. Start the clock only on entry. */
+.scenes [data-scene]:not(.is-current) .cue > * { animation: none }
+.scene-tags {
+  position: absolute;
+  translate: 0 -50%;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  justify-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+.scene-tags.is-current { opacity: 1 }
+.scene-tags span {
+  color: white;
+  background: #050918f5;
+  padding: 3px 9px;
+  font-size: clamp(10px, .86vw, 12px);
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: .01em;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--neon) 65%, transparent);
+}
+[data-tags="05"] { top: 73.7%; grid-template-columns: 45% 45%; justify-content: space-between; --neon: #37beff }
+[data-tags="04"] { top: 55.1%; grid-template-columns: 29% 23% 48%; --neon: #ffa034 }
+[data-tags="03"] { top: 37.9%; --neon: #908aff }
+[data-tags="01"] { top: 19.8%; grid-template-columns: 36% 28% 36%; --neon: #51ffd0 }
+
+/* The numbered buttons remain readable and keyboard-selectable throughout the demonstration. */
+.layers { display: flex; flex-direction: column-reverse; align-self: stretch }
+.layers li {
+  --indent: 54px;
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+  padding-block: clamp(12px, 1.65svh, 19px);
+}
+.layers li:last-child { border-top: 1px solid var(--line) }
+.layers button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--indent) 1fr;
+  text-align: left;
+  font-weight: 650;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.38;
+  transition: color .3s;
+}
+.layers button::after { content: ""; position: absolute; inset: 0 }
+.layer-number { color: #9baac4; font: 550 16px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace }
+.layer-short { display: none }
+.layers p {
+  margin: 6px 0 0 var(--indent);
+  color: var(--muted);
+  font-size: clamp(15px, 1.13vw, 17px);
+  line-height: 1.62;
+  text-wrap: balance;
+  transition: color .3s;
+}
+.layers button[aria-pressed="true"], .layers button[aria-pressed="true"] .layer-number { color: var(--orange) }
+.layers button[aria-pressed="true"] + p, .layers button:hover + p { color: var(--foreground) }
+.layers button:hover .layer-number { color: #ffaf79 }
+.layers button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--orange);
+}
+:is([data-playback="auto"], [data-playback="paused"]) .layers button[aria-pressed="true"]::before {
+  animation: layer-time 6.4s linear both;
+  animation-play-state: var(--flow-state);
+}
+@keyframes layer-time { from { transform: scaleX(.02) } to { transform: scaleX(1) } }
+
+/* All movement is drawn in the artwork's 1122 × 1402 coordinate space. */
+.cue { --delay: 0s }
+.cue .later { --delay: .48s }
+.cue .last { --delay: .96s }
+.cue > * { opacity: 0 }
+.cue .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 11px #fff);
+  animation: twinkle 1.85s ease-in-out calc(1.3s + var(--delay)) 2;
+}
+@keyframes twinkle {
+  0%, 80%, 100% { opacity: 0; transform: scale(.25) rotate(-32deg) }
+  36% { opacity: 1; transform: scale(1.1) rotate(8deg) }
+}
+[data-scene="05"] { --start: 412px, 1216px; --via: 600px, 1115px; --end: 555px, 924px }
+[data-scene="04"] { --start: 555px, 924px; --via: 266px, 900px; --end: 145px, 695px }
+[data-scene="03"] { --start: 145px, 695px; --via: 262px, 481px; --end: 319px, 416px }
+[data-scene="01"] { --start: 698px, 389px; --via: 473px, 326px; --end: 264px, 125px }
+.transfer { filter: drop-shadow(0 0 14px #ffbc5e); animation: deliver 1.55s ease-in-out }
+@keyframes deliver {
+  0% { opacity: 0; transform: translate(var(--start)) rotate(-12deg) scale(.45) }
+  16% { opacity: 1 }
+  52% { opacity: 1; transform: translate(var(--via)) rotate(15deg) scale(1.14) }
+  89% { opacity: 1 }
+  100% { opacity: 0; transform: translate(var(--end)) rotate(-5deg) scale(.6) }
+}
+.sketch, .foil, .verified, .publish, .eruption, .walk, .orbit {
+  stroke: #fff9c6;
+  stroke-width: 6;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 8px #ffbd3b);
+  animation: trace 2.6s ease calc(1.1s + var(--delay)) both;
+}
+.sketch { stroke: #323955; stroke-width: 4; filter: none; animation-delay: .1s }
+.foil { animation-iteration-count: 2; animation-duration: 2.15s }
+@keyframes trace {
+  0% { opacity: 0; stroke-dashoffset: 1 }
+  14%, 78% { opacity: 1 }
+  66% { stroke-dashoffset: 0 }
+  100% { opacity: 0; stroke-dashoffset: 0 }
+}
+.scan { stroke: #dfffff; stroke-width: 7; filter: drop-shadow(0 0 10px #00edff); animation: scan 1.2s ease-in-out 1.25s 2 alternate }
+@keyframes scan {
+  0% { opacity: 0; transform: translateY(0) }
+  17%, 83% { opacity: 1 }
+  100% { opacity: 0; transform: translateY(162px) }
+}
+.verified { stroke: white; stroke-width: 13; animation-delay: 3.3s }
+.coin {
+  filter: drop-shadow(0 0 7px #ff8c00);
+  animation: distribute 1.85s ease-in-out calc(1.27s + var(--delay)) 2;
+}
+@keyframes distribute {
+  0% { opacity: 0; transform: translate(771px, 694px) scale(.35) }
+  16%, 80% { opacity: 1 }
+  47% { transform: translate(922px, 612px) scale(1.22) rotateY(180deg) }
+  71% { transform: translate(1028px, 625px) scale(.95) rotateY(270deg) }
+  100% { opacity: 0; transform: translate(956px, 723px) scale(.65) rotateY(360deg) }
+}
+.publish { stroke: #aafaff; filter: drop-shadow(0 0 8px #9752ff); animation-delay: 1.15s }
+.reaction { --float: 857px; animation: share 1.35s ease-out calc(2.5s + var(--delay)) 2 }
+.reaction.later { --float: 976px }
+@keyframes share {
+  0% { opacity: 0; transform: translate(903px, 447px) scale(.3) }
+  28%, 66% { opacity: 1 }
+  100% { opacity: 0; transform: translate(var(--float), 330px) scale(1.18) }
+}
+.eruption { stroke: #fff396; animation-duration: 1.9s; animation-iteration-count: 2 }
+.walk { stroke: #fff2f5; filter: drop-shadow(0 0 7px #ff6e9f); animation-delay: 2.15s }
+.orbit { stroke: #bffaff; filter: drop-shadow(0 0 8px #46bfff); animation-delay: 3.3s }
+.scenes .cue > * { animation-play-state: var(--flow-state); animation-fill-mode: both }
+
+@media (min-width: 761px) and (max-height: 825px), (min-width: 761px) and (max-width: 1100px) {
+  .section.architecture { --poster: clamp(374px, 70svh - 94px, 488px); padding-block: 22px }
+  .architecture-inner { gap: 18px 3.5vw }
+  .layers li { --indent: 42px; padding-block: 10px }
+  .layers button { font-size: 18px }
+  .layers p { margin-top: 4px; font-size: 15px; line-height: 1.48 }
+}
+@media (min-width: 761px) and (max-width: 975px) {
+  .architecture-inner { grid-template-columns: 43% 1fr }
+  .layers li { --indent: 34px }
+  .layers p { font-size: 14px }
+  .scene-tags span { padding: 2px 5px }
+}
+@media (max-width: 760px), (max-width: 935px) and (orientation: portrait) {
+  .section.architecture { padding-block: 32px 44px }
+  .architecture-inner { width: min(100% - 36px, 490px); grid-template-columns: 1fr; gap: 17px }
+  .flow-header { gap: 6px; position: relative }
+  .flow-header .eyebrow { font-size: 10px; letter-spacing: .14em; margin-bottom: 12px }
+  .flow-header h2 { font-size: clamp(23px, 6.5vw, 30px) }
+  .flow-toggle:not([hidden]) { position: absolute; top: -14px; right: 0; border: none; font-size: 13px; background: none; padding: 0 3px; gap: 4px }
+  .journey { max-width: min(100%, 47svh); min-width: min(100%, 280px) }
+  .scene-tags span { padding: 2px 5px; font-size: clamp(9px, 2.6vw, 11px) }
+  .layers li { --indent: 40px }
+  .layers p { font-size: 15px }
+  [data-playback] .layers { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 14px }
+  [data-playback] .layers li { display: contents }
+  [data-playback] .layers button {
+    position: relative;
+    padding: 3px 0 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.3;
+  }
+  .layer-number { font-size: 12px }
+  [data-playback] .layer-short { display: inline }
+  [data-playback] .layer-title { display: none }
+  [data-playback] .layers p { margin: 0; grid-area: 2 / 1 / 3 / -1; text-wrap: pretty }
+  [data-playback] .layers button[aria-pressed="false"] + p { visibility: hidden }
+}
+@media (min-width: 761px) and (max-width: 935px) and (orientation: portrait) {
+  .architecture-inner { width: min(100% - 72px, 615px); gap: 23px }
+  .flow-header h2 { font-size: 36px }
+  .flow-header .eyebrow { font-size: 12px }
+  .flow-toggle:not([hidden]) { top: 10px; font-size: 15px }
+  .journey { max-width: 48svh }
+  .scene-tags span { font-size: 12px; padding: 3px 8px }
+  [data-playback] .layers p, [data-playback] .layers button { font-size: 17px; line-height: 1.55 }
+}
+@media (max-width: 760px) and (max-height: 750px) {
+  .section.architecture { padding-block: 20px 26px }
+  .architecture-inner { gap: 10px }
+  .flow-header .eyebrow { margin-bottom: 7px }
+  .journey { min-width: 0; max-width: clamp(230px, 77svh - 230px, 340px) }
+  .scene-tags span { padding: 2px 3px; font-size: 9px }
+  [data-playback] .layers { row-gap: 10px }
+  [data-playback] .layers button { padding-bottom: 8px }
+  .layers p { font-size: 14px; line-height: 1.48 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-toggle:not([hidden]) { display: none }
+  .cue { display: none !important }
+}
