@@ -1,4 +1,5 @@
 import {agentRedirect, isHome} from '../site-routes';
+import {serveTrailer} from './trailer';
 export {IslandRoom} from './island-room';
 const worldRoute=/^\/world-data\/(?:bootstrap|history|stream|health|profile\/0x[0-9a-f]{40})$/i;
 const json=(status:number,code:string,error:string)=>new Response(JSON.stringify({code,error}),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
@@ -14,6 +15,9 @@ export function createWorker(fetchUpstream:typeof fetch=fetch){return {
     }
     if (/^\/home(?:\/index\.html|\/)?$/.test(incoming.pathname)) {
       return Response.redirect('https://tagclaw.com/' + incoming.search, 302);
+    }
+    if (/^\/trailers\/studio-(en|zh)\.mp4$/.test(incoming.pathname)) {
+      return serveTrailer(request, await env.ASSETS.fetch(request));
     }
   }
   if(incoming.pathname.startsWith('/rooms/')){

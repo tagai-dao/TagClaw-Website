@@ -17,7 +17,7 @@ WORLD_RUNTIME_ORIGIN = "https://bsc-api.tagai.fun"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-# Route navigations by host, while large media and bundled assets go straight to the CDN.
+# Route navigations by host and handle MP4 ranges under /trailers/. Images bypass the Worker.
 run_worker_first = ["/*", "!/assets/*", "!/showcase/*", "!/audio/*", "!/skills/*"]
 # SPA 路由：未匹配的导航请求返回 index.html，支持 React Router
 not_found_handling = "single-page-application"

@@ -124,7 +124,7 @@ function setLanguage(en: boolean) {
   for (const item of labels) item.el.setAttribute('aria-label', en ? item.en : item.zh)
   const locale = en ? 'en' : 'zh'
   video.poster = '/showcase/studio-' + locale + '.webp'
-  video.src = '/showcase/studio-' + locale + '.mp4'
+  video.src = '/trailers/studio-' + locale + '.mp4'
   prepareVideo()
   if (price.classList.contains('unavailable')) displayPrice(null)
   updateNavigation()
