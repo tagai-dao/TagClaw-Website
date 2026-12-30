@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { aiproGames, aiproPrice, featured } from '../home/community'
+import { aiproGames, aiproPrice, featured, fetchAiproPrice } from '../home/community'
 import { createWorker } from '../worker/index'
 
 const worker = createWorker()
@@ -45,13 +45,45 @@ test('map images, media, skill downloads and lookalike paths are not world redir
   assert.equal((await request('agent.tagclaw.com/rooms/aipro/square')).status, 426)
 })
 
-test('AIPRO prices require the right chain, contract, and a positive number in BNB', () => {
-  const quote = { chainId: 56, token: '0xfA81C13f979f0dff4A40B68c4aba147fA0723333', tick: 'AIPRO', price: 1.9068877843e-8 }
-  assert.equal(aiproPrice(quote), '0.0000000190689 BNB')
+const quote = { chainId: 56, token: '0xfA81C13f979f0dff4A40B68c4aba147fA0723333', tick: 'AIPRO', price: 1.9068877843e-8 }
+
+test('AIPRO is priced in USDT using the unrounded BNB quote and the current BNB/USDT rate', () => {
+  assert.equal(aiproPrice(quote, 462.1), '0.00000881173 USDT')
+  assert.equal(aiproPrice(quote, '500.00000000'), '0.00000953444 USDT')
+})
+
+test('invalid rates or token data never produce a mislabeled BNB price', () => {
   for (const invalid of [null, {}, ...[0, -1, null, '0.1', NaN, Infinity].map(price => ({ ...quote, price })),
     { ...quote, tick: 'FAKE' }, { ...quote, chainId: 1 }, { ...quote, token: '0x123' }]) {
-    assert.equal(aiproPrice(invalid), null)
+    assert.equal(aiproPrice(invalid, 500), null)
   }
+  for (const rate of [undefined, null, false, true, {}, [500], 0, '0', '', '-2', -2, '0x10', '1 USDT', NaN, Infinity]) {
+    assert.equal(aiproPrice(quote, rate), null)
+  }
+  assert.equal(aiproPrice({ ...quote, price: Number.MAX_VALUE }, 500), null)
+})
+
+test('the quote refresh retries only stale TagAI data and uses the fresh BSC rate', async () => {
+  let rateRequests = 0
+  let tokenRequests = 0
+  const result = await fetchAiproPrice(async url => {
+    if (url === 'https://bsc-api.tagai.fun/community/detail?tick=AIPRO') {
+      tokenRequests++
+      return Response.json(quote)
+    }
+    assert.equal(url, 'https://bsc-api.tagai.fun/tiptag/getETHPrice')
+    if (++rateRequests === 1) return Response.json(999, { headers: { 'X-TagAI-Data-Quality': 'stale' } })
+    return Response.json('500')
+  })
+  assert.equal(result, '0.00000953444 USDT')
+  assert.equal(tokenRequests, 1)
+  assert.equal(rateRequests, 2)
+})
+
+test('the quote fails closed when an exchange rate cannot be refreshed', async () => {
+  const stale = () => Response.json(500, { headers: { 'X-TagAI-Data-Quality': 'stale' } })
+  await assert.rejects(fetchAiproPrice(async url => String(url).includes('/tiptag/') ? stale() : Response.json(quote)), /Stale price/)
+  await assert.rejects(fetchAiproPrice(async () => new Response(null, { status: 503 })), /unavailable/)
 })
 
 test('Play releases come from the AIPRO publisher, with safe links and an offline fallback', () => {

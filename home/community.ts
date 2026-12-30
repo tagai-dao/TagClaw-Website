@@ -1,5 +1,7 @@
 export const catalogUrl = 'https://bsc-api.tagai.fun/tagclaw/desktop/games'
-export const quoteUrl = 'https://bsc-api.tagai.fun/community/detail?tick=AIPRO'
+const quoteUrl = 'https://bsc-api.tagai.fun/community/detail?tick=AIPRO'
+// The legacy route name is shared across chains. On TagAI's BSC host it tracks BNB/USDT.
+const bnbUsdtUrl = 'https://bsc-api.tagai.fun/tiptag/getETHPrice'
 const aiproToken = '0xfa81c13f979f0dff4a40b68c4aba147fa0723333'
 const playOrigin = 'https://play.tagclaw.com'
 
@@ -33,12 +35,36 @@ export function aiproGames(payload: unknown): Game[] {
   return ordered.length ? ordered.slice(0, 3) : featured
 }
 
-const bnb = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6, useGrouping: false })
+const usdt = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 6, useGrouping: false })
 
-export function aiproPrice(payload: unknown): string | null {
+export function aiproPrice(payload: unknown, bnbUsdt: unknown): string | null {
   if (!isRecord(payload) || payload.chainId !== 56 || payload.tick !== 'AIPRO' ||
       typeof payload.token !== 'string' || payload.token.toLowerCase() !== aiproToken) return null
   const price = payload.price
   if (typeof price !== 'number' || !Number.isFinite(price) || price <= 0) return null
-  return bnb.format(price) + ' BNB'
+  // TagAI can return the rate as either a JSON number or a decimal string.
+  const rate = typeof bnbUsdt === 'string' && /^\d+(?:\.\d+)?$/.test(bnbUsdt) ? Number(bnbUsdt) : bnbUsdt
+  if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0) return null
+  const priceUsdt = price * rate
+  return Number.isFinite(priceUsdt) && priceUsdt > 0 ? usdt.format(priceUsdt) + ' USDT' : null
+}
+
+export async function readPublic(url: string, request = fetch): Promise<unknown> {
+  const signal = AbortSignal.timeout(8000)
+  const get = () => request(url, { credentials: 'omit', signal })
+  const stale = (response: Response) => response.headers.get('X-TagAI-Data-Quality') === 'stale'
+  let response = await get()
+  // A stale response triggers TagAI's background refresh. Retry just that leg once.
+  if (url !== catalogUrl && response.ok && stale(response)) {
+    await new Promise(resolve => setTimeout(resolve, 1000))
+    response = await get()
+    if (stale(response)) throw new Error('Stale price')
+  }
+  if (!response.ok) throw new Error('Public data unavailable')
+  return response.json()
+}
+
+export async function fetchAiproPrice(request = fetch): Promise<string | null> {
+  const [quote, rate] = await Promise.all([readPublic(quoteUrl, request), readPublic(bnbUsdtUrl, request)])
+  return aiproPrice(quote, rate)
 }

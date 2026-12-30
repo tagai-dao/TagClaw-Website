@@ -1,5 +1,5 @@
 import { initArchitecture } from './architecture'
-import { aiproGames, aiproPrice, catalogUrl, featured, quoteUrl, type Game } from './community'
+import { aiproGames, catalogUrl, featured, fetchAiproPrice, readPublic, type Game } from './community'
 
 const element = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!
 const all = <T extends HTMLElement = HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)]
@@ -160,11 +160,6 @@ function displayPrice(value: string | null) {
   price.textContent = value ?? (english ? 'Price unavailable' : '报价暂不可用')
 }
 
-async function readPublic(url: string) {
-  const response = await fetch(url, { credentials: 'omit', signal: AbortSignal.timeout(8000) })
-  if (!response.ok) throw new Error('Public data unavailable')
-  return response.json() as Promise<unknown>
-}
 displayGames(featured)
 let catalogLoaded = false
 let nearCommunity = false
@@ -188,7 +183,7 @@ function scheduleUpdates() {
       }
     }).catch(() => { /* Keep the last verified Play releases. */ })
   }
-  readPublic(quoteUrl).then(data => displayPrice(aiproPrice(data))).catch(() => displayPrice(null))
+  fetchAiproPrice().then(displayPrice).catch(() => displayPrice(null))
   timer = window.setTimeout(scheduleUpdates, 60_000)
 }
 new IntersectionObserver(([entry]) => {
