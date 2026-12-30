@@ -1,22 +1,26 @@
 :root {
   color-scheme: dark;
   --sky: #050913;
+  --foreground: #fafbff;
   --line: rgb(186 203 235 / 15%);
-  --muted: #aeb8ca;
+  --muted: #c0cadb;
   --orange: #ff862e;
   --bar: clamp(72px, 8.6svh, 88px);
   --gutter: clamp(24px, 5.4vw, 108px);
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  color: #fafbff;
+  color: var(--foreground);
   background: var(--sky);
   scroll-behavior: smooth;
   scroll-padding-top: var(--bar);
   -webkit-font-smoothing: antialiased;
 }
 * { box-sizing: border-box }
+/* Keep the dark surface and its foreground together, even if a host sets a black body color. */
+body { background: var(--sky); color: var(--foreground) }
+.topbar, main, footer, h1, h2, h3, h4, #price { color: var(--foreground) }
 body, h1, h2, h3, h4, p, ol, ul { margin: 0 }
 ol, ul { list-style: none; padding: 0 }
-a, button { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent }
+a, button { color: var(--foreground); text-decoration: none; -webkit-tap-highlight-color: transparent }
 button { background: none; cursor: pointer; font: inherit; border: 0; padding: 0 }
 button, a { touch-action: manipulation }
 a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid #ffb261; outline-offset: 5px }
@@ -40,7 +44,7 @@ svg { width: 1.2em; height: 1.2em; flex-shrink: 0; fill: none; stroke: currentCo
 }
 .brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; font-size: 27px; font-weight: 800; letter-spacing: -.045em }
 .brand img { border-radius: 25%; box-shadow: 0 3px 24px #ff76031a }
-nav, .actions, .agent, .language { display: flex; align-items: center }
+nav, .actions, .language { display: flex; align-items: center }
 nav { gap: clamp(25px, 3.5vw, 64px); height: 100% }
 nav a {
   display: flex;
@@ -59,9 +63,7 @@ nav a[aria-current]::after { width: 24px }
 .language { gap: 7px; min-height: 44px; color: #dce3f0; font-size: 14px }
 .language svg { width: 19px; height: 19px; stroke-width: 1.6 }
 .language:hover { color: var(--orange) }
-.agent { gap: 10px; min-height: 42px; padding: 0 19px; background: #ffffff09; border: 1px solid #ffffff54; border-radius: 40px; transition: background-color .2s, border-color .2s }
-.agent:hover { background-color: #ffffff17; border-color: #ffffffb0 }
-.agent svg, .text-link svg, footer a svg { width: 1em; height: 1em }
+.text-link svg, footer a svg { width: 1em; height: 1em }
 
 /* The cover fan scales as one composition, with clearance for the outer corners. */
 .hero {
@@ -134,14 +136,14 @@ nav a[aria-current]::after { width: 24px }
   height: clamp(42px, 3.4vw, 56px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid #ffffff5c;
-  background: #10162561;
+  border: 1px solid #ffffff80;
+  background: #101625a6;
   backdrop-filter: blur(12px);
   translate: 0 -50%;
   font-size: 18px;
   transition: background-color .2s, border-color .2s;
 }
-.step:hover { background-color: #ffffff29; border-color: #fff }
+.step:hover { background-color: #263653e6; border-color: #fff }
 .previous { left: 0 }
 .previous svg { transform: rotate(180deg) }
 .next { right: 0 }
@@ -172,7 +174,7 @@ h1:lang(en) { font-size: clamp(24px, 2.48vw, 46px); letter-spacing: -.038em }
 .primary svg { stroke-width: 2.3; transition: transform .25s }
 .go { font-size: clamp(21px, 1.8vw, 31px); padding: .57em 1.2em .57em 1.3em; gap: .63em }
 .go:hover svg { transform: translateX(4px) }
-.down { position: absolute; bottom: 3.2svh; width: 48px; height: 48px; display: grid; place-items: center; color: #c7cfde9c; font-size: 23px }
+.down { position: absolute; bottom: 3.2svh; width: 48px; height: 48px; display: grid; place-items: center; color: var(--muted); font-size: 23px }
 .down svg { transform: rotate(90deg); stroke-width: 1.4 }
 .down:hover { color: white }
 /* Architecture */
@@ -276,13 +278,14 @@ footer a:not(.brand):hover { color: var(--orange) }
   :root { --gutter: 4vw }
   .brand { font-size: 24px; gap: 8px }
   .brand img { width: 36px }
-  .agent { font-size: 14px; padding-inline: 15px }
   .architecture-inner { grid-template-columns: 42% 1fr; column-gap: 4% }
   .layers { margin-top: 24px }
   .layers li { grid-template-columns: 42px 1fr; padding-block: 14px }
   .modules li { gap: 9px; font-size: 15px }
   .modules svg { width: 23px }
   .published { gap: 18px }
+}
+@media (max-width: 1280px) {
   footer .wrap { display: grid; grid-template-columns: auto 1fr; gap: 20px 32px }
   footer .brand { grid-row: span 2 }
   .socials, .destinations { justify-self: end; gap: 26px }
@@ -319,7 +322,6 @@ footer a:not(.brand):hover { color: var(--orange) }
   .bar-inner { width: calc(100% - 32px) }
   .brand { font-size: 21px }
   .brand img { width: 32px }
-  .agent { font-size: 13px; gap: 5px; min-height: 35px; padding-inline: 12px }
   .actions { gap: 13px }
   .language { gap: 4px; font-size: 13px }
   .language svg { width: 17px; height: 17px }
@@ -333,7 +335,7 @@ footer a:not(.brand):hover { color: var(--orange) }
   .covers { height: calc(var(--card) * 1.61) }
   .dots button { padding: 0 7px; height: 40px }
   .dots button::before { background: #fffc; box-shadow: 0 1px 6px #0005 }
-  .step { top: calc(var(--card) * .72); width: 38px; height: 38px; font-size: 16px; background: #10172891 }
+  .step { top: calc(var(--card) * .72); width: 38px; height: 38px; font-size: 16px }
   .previous { left: 4% }
   .next { right: 4% }
   .mission { margin-top: clamp(28px, 5.5svh, 60px); flex-direction: column; gap: clamp(24px, 3.8svh, 36px); max-width: calc(100% - 26px) }
@@ -373,20 +375,18 @@ footer a:not(.brand):hover { color: var(--orange) }
   footer .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 24px }
   .socials, .destinations { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px }
   .destinations { border-top: 1px solid var(--line); padding-top: 16px }
+  .destinations a:first-child { grid-column: 1 / -1 }
   footer a:not(.brand) { font-size: 13px }
 }
 @media (max-width: 420px) {
   .actions { gap: 10px }
-  .language svg { display: none }
   .menu { width: 26px }
-  .agent { font-size: 12px; padding-inline: 10px }
   .modules:lang(en) li { font-size: 12px; gap: 6px }
 }
 @media (max-width: 355px) {
   .bar-inner { width: calc(100% - 22px) }
   .brand { font-size: 18px; gap: 6px }
   .brand img { width: 28px }
-  .agent svg { display: none }
   .modules:lang(en) li { justify-content: flex-start; padding-left: 6px }
   .modules:lang(en) li:nth-child(odd) { padding-left: 0 }
 }

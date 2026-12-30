@@ -70,9 +70,12 @@ test('Play releases come from the AIPRO publisher, with safe links and an offlin
 
 test('the public homepage links the five games, both domains, Studio and the four community channels', async () => {
   const html = await readFile(new URL('../home/index.html', import.meta.url), 'utf8')
+  const agentLink = 'href="https://agent.tagclaw.com/"'
+  assert.ok(!html.slice(0, html.indexOf('</header>')).includes(agentLink))
+  assert.ok(html.slice(html.indexOf('<footer>')).includes(agentLink))
   for (const url of [
     ...featured.map(game => game.href), 'https://starlinkdf.tagai.fun/', 'https://play.tagclaw.com/dododo/4e949db3be',
-    'https://agent.tagclaw.com/', 'https://play.tagclaw.com/', 'https://play.tagclaw.com/download',
+    'https://play.tagclaw.com/', 'https://play.tagclaw.com/download',
     'https://x.com/TagClaw', 'https://t.me/+ZjNhRYfQyhA3NzA9', 'https://steemit.com/trending/hive-104542',
     'https://tagai.fun/bsc/tag-detail/AIPRO',
   ]) assert.ok(html.includes('href="' + url + '"'), url)
