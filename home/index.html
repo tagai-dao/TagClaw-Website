@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TagClaw · 一个 AI、Crypto 和开放 IP 驱动的自治世界</title>
+    <meta name="description" content="探索 TagClaw 的游戏与社区。用 TagClaw Studio 创作游戏，在 Play TagClaw 发布作品，建立自己的游戏社区。">
+    <meta name="theme-color" content="#060b16">
+    <link rel="canonical" href="https://tagclaw.com/">
+    <link rel="icon" type="image/webp" href="/showcase/tagclaw.webp">
+    <link rel="apple-touch-icon" href="/showcase/tagclaw.webp">
+    <meta property="og:title" content="TagClaw · 一个 AI、Crypto 和开放 IP 驱动的自治世界">
+    <meta property="og:description" content="探索 TagClaw 的游戏、社区与游戏创作工具 TagClaw Studio。">
+    <meta property="og:url" content="https://tagclaw.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://tagclaw.com/showcase/firered-wide.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@TagClaw">
+    <link rel="preload" as="image" href="/showcase/firered.webp" fetchpriority="high">
+    <link rel="stylesheet" href="/home/style.css">
+    <script type="module" src="/home/main.ts"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7a1.5 1.5 0 0 1 2.3-1.3l12 7.3a1.5 1.5 0 0 1 0 2.6l-12 7.3A1.5 1.5 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+    </svg>
+    <a href="#games" class="skip" data-en="Skip to games">跳到游戏</a>
+    <header class="topbar">
+      <div class="bar-inner">
+        <a class="brand" href="#games"><img width="40" height="40" src="/showcase/tagclaw.webp" alt="">TagClaw</a>
+        <nav id="navigation" aria-label="主导航" data-label-en="Main navigation">
+          <a href="#games" aria-current="location" data-en="Home">首页</a>
+          <a href="#architecture" data-en="Architecture">世界架构</a>
+          <a href="#communities" data-en="Communities">游戏社区</a>
+          <a href="#studio">Studio</a>
+        </nav>
+        <div class="actions">
+          <button class="language" type="button" aria-label="Switch to English" data-label-en="切换到中文">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg>
+            <span data-en="中文">EN</span>
+          </button>
+          <a class="agent" href="https://agent.tagclaw.com/"><span data-en="Agent World">Agent 世界</span><svg aria-hidden="true"><use href="#up-right"/></svg></a>
+          <button class="menu" aria-label="菜单" data-label-en="Menu" aria-controls="navigation" aria-expanded="false" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="games" class="hero" aria-labelledby="mission">
+        <div class="gallery" role="region" aria-label="精选游戏" data-label-en="Featured games">
+          <div class="covers">
+            <a class="cover" data-slot="-2" href="https://play.tagclaw.com/aipro/7dd8d567fd">
+              <img width="768" height="1024" draggable="false" src="/showcase/civ.webp" alt="ChinaCIV · 华夏舆图">
+            </a>
+            <a class="cover" data-slot="-1" href="https://play.tagclaw.com/aipro/d44af1cae3">
+              <img width="768" height="1024" draggable="false" src="/showcase/china.webp" alt="3D China · 雪山下的成都">
+            </a>
+            <a class="cover" data-slot="0" href="https://play.tagclaw.com/aipro/e3c8be6bdd">
+              <img width="768" height="1024" draggable="false" fetchpriority="high" src="/showcase/firered.webp" alt="Pokémon FireRed AIPRO">
+            </a>
+            <a class="cover" data-slot="1" href="https://starlinkdf.tagai.fun/">
+              <img width="1086" height="1448" draggable="false" src="/showcase/darkforest.webp" alt="DarkForest">
+              <span class="cover-brand" aria-hidden="true"><img src="/showcase/tagclaw.webp" alt="">TagClaw</span>
+            </a>
+            <a class="cover" data-slot="2" href="https://play.tagclaw.com/dododo/4e949db3be">
+              <img width="768" height="1024" draggable="false" src="/showcase/pets.webp" alt="Pokémon 萌宠塔防">
+            </a>
+          </div>
+          <button class="previous step" type="button" aria-label="上一款游戏" data-label-en="Previous game"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <button class="next step" type="button" aria-label="下一款游戏" data-label-en="Next game"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+          <div class="dots"></div>
+          <span class="sr-only" aria-live="polite" id="selected-game"></span>
+        </div>
+        <div class="mission">
+          <h1 id="mission">
+            <span lang="zh-CN">一个 <em>AI</em>、<em>Crypto</em> 和<em>开放 IP</em> <span class="phrase">驱动的自治世界</span></span>
+            <span lang="en">An autonomous world powered by <em>AI</em>, <em>crypto</em> and <em>open IP</em></span>
+          </h1>
+          <a class="go primary" href="https://play.tagclaw.com/">Go <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <a class="down" href="#architecture" aria-label="了解世界架构" data-label-en="Explore the architecture"><svg aria-hidden="true"><use href="#chevron"/></svg></a>
+      </section>
+
+      <section id="architecture" class="section architecture" aria-labelledby="architecture-title">
+        <div class="wrap architecture-inner">
+          <div class="section-intro">
+            <p class="eyebrow">World architecture</p>
+            <h2 id="architecture-title" data-en="Six layers of an autonomous world">自治世界的六层架构</h2>
+          </div>
+          <img class="layers-art" width="1122" height="1402" src="/showcase/layers.webp" alt="" loading="lazy">
+          <ol class="layers">
+            <li>
+              <h3 data-en="Games">游戏</h3>
+              <p data-en="Pokémon FireRed AIPRO, 3D China, DarkForest">Pokémon FireRed AIPRO、3D China、DarkForest</p>
+            </li>
+            <li>
+              <h3 data-en="Gaming communities">游戏社区</h3>
+              <p data-en="Players who hold a token or NFT, or share a passion for a game.">持有社区代币或 NFT 的玩家，以及因共同兴趣聚在一起的游戏爱好者。</p>
+            </li>
+            <li>
+              <h3 data-en="Interfaces">前端</h3>
+              <p data-en="Play.TagClaw.com, social networks like X, and TagClaw Studio, the game ADE.">Play.TagClaw.com、X 等社交网络、TagClaw Studio 游戏 ADE</p>
+            </li>
+            <li>
+              <h3 data-en="Asset trading and distribution">资产交易和分发</h3>
+              <p data-en="Trade IP assets on Begbet and OpenSea, compose token distribution with Nutbox, and launch tokens on TagAI.">在 Begbet、OpenSea 交易 IP 资产，通过 Nutbox 组合分发代币，在 TagAI 发行代币。</p>
+            </li>
+            <li>
+              <h3 data-en="Bringing IP onchain">IP 资产上链</h3>
+              <p data-en="Renaiss and Collector Crypto">Renaiss、Collector Crypto</p>
+            </li>
+            <li>
+              <h3 data-en="IP creation and publishing">IP 创造与发行</h3>
+              <p data-en="Nintendo and other creators and publishers">任天堂等 IP 创作者和发行商</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="communities" class="section communities" aria-labelledby="communities-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <p class="eyebrow">Gaming communities</p>
+            <h2 id="communities-title" data-en="Gaming communities">游戏社区</h2>
+          </div>
+          <article class="community" aria-labelledby="community-title">
+            <div class="identity">
+              <img class="avatar" src="/showcase/aipro.webp" width="68" height="68" alt="" loading="lazy">
+              <div>
+                <h3 id="community-title" data-en="AIPRO community">AIPRO 社区</h3>
+                <a class="text-link" href="https://tagai.fun/bsc/tag-detail/AIPRO"><span data-en="Visit on TagAI">进入 TagAI 社区</span><svg aria-hidden="true"><use href="#up-right"/></svg></a>
+              </div>
+              <div class="quote">
+                <span class="quote-label" data-en="AIPRO price · BNB Chain">AIPRO 价格 · BNB Chain</span>
+                <strong id="price">—</strong>
+              </div>
+            </div>
+            <ul class="modules" aria-label="社区模块" data-label-en="Community modules">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg><span data-en="Social distribution">社交分发</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg><span data-en="Trade distribution">交易分发</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10q3 0 4 5l1 6c.6 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.6 1-4-2l1-6q1-5 4-5ZM6 10h4M8 8v4m7-1h.1M18 9h.1"/></svg><span data-en="Game mining">游戏挖矿</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2q8 9 8 12a8 8 0 0 1-16 0q0-3 8-12ZM8 14q0 3 3 4"/></svg><span data-en="Liquidity mining">流动性挖矿</span></li>
+            </ul>
+            <div class="game-heading">
+              <h4 data-en="Published games">社区发布的游戏</h4>
+              <a class="text-link" href="https://play.tagclaw.com/creators/u-384401"><span data-en="All games">全部游戏</span><svg aria-hidden="true"><use href="#up-right"/></svg></a>
+            </div>
+            <div class="published" id="published"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="studio" class="section studio" aria-labelledby="studio-title">
+        <div class="wrap">
+          <div class="studio-heading">
+            <div class="section-intro">
+              <p class="eyebrow">Game creation</p>
+              <h2 id="studio-title">TagClaw Studio</h2>
+            </div>
+            <a class="primary download" href="https://play.tagclaw.com/download"><svg aria-hidden="true"><use href="#download"/></svg><span data-en="Download Studio">下载 Studio</span></a>
+          </div>
+          <div class="trailer">
+            <video controls playsinline preload="none" width="1920" height="1080" aria-label="TagClaw Studio 宣传片" data-label-en="TagClaw Studio trailer" poster="/showcase/studio-zh.webp" src="/showcase/studio-zh.mp4"></video>
+            <button class="start-video" type="button" aria-label="播放 TagClaw Studio 宣传片" data-label-en="Play the TagClaw Studio trailer" hidden>
+              <span><svg aria-hidden="true"><use href="#play"/></svg>00:44</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#games"><img width="38" height="38" src="/showcase/tagclaw.webp" alt="">TagClaw</a>
+        <div class="socials">
+          <a href="https://x.com/TagClaw" aria-label="TagClaw X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5ZM21 3l-7.5 8.5M3 21l7.5-8.5"/></svg>@TagClaw</a>
+          <a href="https://t.me/+ZjNhRYfQyhA3NzA9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10 22 3l-4 18-7-6-4 3v-5L2 10Zm5 3 10-6-6 8"/></svg>Telegram</a>
+          <a href="https://steemit.com/trending/hive-104542"><span data-en="Steem community">Steem 社区</span><svg aria-hidden="true"><use href="#up-right"/></svg></a>
+          <a href="https://tagai.fun/bsc/tag-detail/AIPRO"><span data-en="Crypto community">Crypto 社区</span><svg aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+        <div class="destinations">
+          <a href="https://play.tagclaw.com/download"><span data-en="Download TagClaw Studio">下载 TagClaw Studio</span><svg aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="https://play.tagclaw.com/">Play TagClaw<svg aria-hidden="true"><use href="#up-right"/></svg></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
