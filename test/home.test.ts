@@ -117,8 +117,8 @@ test('AIPRO uses the original portrait posters with or without the Play catalog'
 test('the card journey has one illustrated scene and a bilingual description for each remaining layer', async () => {
   const html = await readFile(new URL('../home/index.html', import.meta.url), 'utf8')
   const architecture = html.slice(html.indexOf('<section id="architecture"'), html.indexOf('<section id="communities"'))
-  const order = ['06', '05', '04', '03', '01']
-  for (const pattern of [/data-layer="(\d+)"/g, /data-scene="(\d+)"/g, /aria-describedby="detail-(\d+)"/g]) {
+  const order = ['05', '04', '03', '02', '01']
+  for (const pattern of [/class="layer-number">(\d+)</g, /data-layer="(\d+)"/g, /data-scene="(\d+)"/g, /aria-describedby="detail-(\d+)"/g]) {
     assert.deepEqual([...architecture.matchAll(pattern)].map(match => match[1]), order)
   }
   for (const id of order) {
