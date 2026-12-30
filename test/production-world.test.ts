@@ -8,7 +8,7 @@ test('production routes world JSON to the public API before SPA fallback without
  const worker=createWorker(async(input,options)=>{url=String(input);init=options;return Response.json({version:1})});
  const response=await worker.fetch(new Request('https://tagclaw.com/world-data/bootstrap',{headers:{Cookie:'private',Authorization:'secret'}}),environment);
  assert.equal(url,'https://bsc-api.tagai.fun/world-data/bootstrap');assert.equal(new Headers(init?.headers).get('Cookie'),null);assert.equal(new Headers(init?.headers).get('Authorization'),null);assert.deepEqual(await response.json(),{version:1});assert.equal(response.headers.get('cache-control'),'no-store');
- assert.equal(await (await worker.fetch(new Request('https://tagclaw.com/communities'),environment)).text(),'asset');
+ assert.equal(await (await worker.fetch(new Request('https://agent.tagclaw.com/communities'),environment)).text(),'asset');
 });
 test('missing runtime and accidental HTML return a clear JSON service error, never index.html',async()=>{
  const worker=createWorker(async()=>new Response('<html>SPA</html>',{headers:{'Content-Type':'text/html'}}));const response=await worker.fetch(new Request('https://tagclaw.com/world-data/bootstrap'),environment);

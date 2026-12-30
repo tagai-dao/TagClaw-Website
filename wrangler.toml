@@ -4,6 +4,12 @@ name = "tagclaw-ui"
 compatibility_date = "2026-10-28"
 main = "worker/index.ts"
 keep_vars = true
+workers_dev = true
+preview_urls = true
+routes = [
+  { pattern = "tagclaw.com", custom_domain = true },
+  { pattern = "agent.tagclaw.com", custom_domain = true },
+]
 
 [vars]
 WORLD_RUNTIME_ORIGIN = "https://bsc-api.tagai.fun"
@@ -11,7 +17,8 @@ WORLD_RUNTIME_ORIGIN = "https://bsc-api.tagai.fun"
 [assets]
 directory = "./dist"
 binding = "ASSETS"
-run_worker_first = ["/world-data", "/world-data/*", "/rooms/*"]
+# Route navigations by host and handle MP4 ranges under /trailers/. Images bypass the Worker.
+run_worker_first = ["/*", "!/assets/*", "!/showcase/*", "!/audio/*", "!/skills/*"]
 # SPA 路由：未匹配的导航请求返回 index.html，支持 React Router
 not_found_handling = "single-page-application"
 
